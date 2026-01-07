@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transaksi</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <img src="logo/perpustakaan.png" alt="perpustakaan" />
+        <h1>DayLibrary</h1>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="transaksi.html">Transaksi</a></li>
+          <li><a href="profil.html">Profil</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Form Transaksi</h2>
+
+      <form id="formTransaksi">
+        <label>Nama Peminjam</label>
+        <input type="text" id="nama" />
+
+        <label>Judul Buku</label>
+        <input type="text" id="buku" />
+
+        <label>Tanggal Pinjam</label>
+        <input type="date" id="tanggal" />
+
+        <button type="submit">Simpan</button>
+        <p id="error" class="error"></p>
+      </form>
+
+      <p>
+        <a href="daftar-transaksi.html" class="link-daftar">
+          ➜ Lihat Daftar Transaksi
+        </a>
+      </p>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Perpustakaan Digital</p>
+    </footer>
+
+    <!-- JavaScript Validasi -->
+    <script>
+      document
+        .getElementById("formTransaksi")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          var nama = document.getElementById("nama").value.trim();
+          var buku = document.getElementById("buku").value.trim();
+          var tanggal = document.getElementById("tanggal").value;
+          var error = document.getElementById("error");
+
+          if (nama === "" || buku === "" || tanggal === "") {
+            error.textContent = "Semua Kolom   wajib diisi!";
+          } else {
+            error.textContent = "";
+            alert("Transaksi berhasil disimpan");
+            this.reset();
+          }
+        });
+    </script>
+  </body>
+</html>
